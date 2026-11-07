@@ -46,6 +46,7 @@ Add `--agent <name>` to target a specific agent. Without `--global`, the CLI ins
 | `improve-codebase-architecture` | Scan for deepening opportunities and present them as an HTML report. |
 | `pr` | Author or revise a PR with scope checks, a summary, added/removed diff, evidence, and merge danger. |
 | `research` | Research primary sources and capture the findings as a Markdown report. |
+| `simplify` | Simplify a completed workpackage without changing its behavior; asks before significant removals. |
 | `tdd` | Test-driven development with behavior-focused tests. |
 | `to-spec` | Turn the current conversation into a spec published to GitHub Issues. |
 | `to-tickets` | Break a spec into tracer-bullet GitHub tickets and dependencies. |

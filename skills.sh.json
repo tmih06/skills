@@ -7,6 +7,7 @@
       "description": "Review, test, and improve existing code.",
       "skills": [
         "code-review",
+        "simplify",
         "diagnosing-bugs",
         "tdd",
         "improve-codebase-architecture"
