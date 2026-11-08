@@ -44,6 +44,7 @@ Add `--agent <name>` to target a specific agent. Without `--global`, the CLI ins
 | `implement` | Implement a piece of work from a spec or ticket set. |
 | `implement-spec` | Implement a spec and tickets, and close the corresponding GitHub issues. |
 | `improve-codebase-architecture` | Scan for deepening opportunities and present them as an HTML report. |
+| `optimize` | Measure first, attribute bottlenecks, then macro-optimize before micro-optimizing. |
 | `pr` | Author or revise a PR with scope checks, a summary, added/removed diff, evidence, and merge danger. |
 | `research` | Research primary sources and capture the findings as a Markdown report. |
 | `simplify` | Simplify a completed workpackage without changing its behavior; asks before significant removals. |
