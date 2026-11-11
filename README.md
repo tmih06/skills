@@ -32,6 +32,8 @@ Add `--agent <name>` to target a specific agent. Without `--global`, the CLI ins
 
 ## Skills
 
+Every skill is independently installable: install one skill and it works, with no other skill in this pack required unless the skill is one of the four **chain skills** below, whose whole job is to sequence others. A skill carries its own reference material in its own directory, so vocabulary, checklists, and templates arrive with the skill that uses them.
+
 | Skill | What it does |
 | --- | --- |
 | `code-review` | Four-axis review: standards, spec, simplification, and performance/scaling optimization. |
@@ -53,6 +55,17 @@ Add `--agent <name>` to target a specific agent. Without `--global`, the CLI ins
 | `to-tickets` | Break a spec into tracer-bullet GitHub tickets and dependencies. |
 | `writing-for-agents` | Write skills, `AGENTS.md` files, and other agent-consumed documents. |
 
+### Chain skills
+
+Four skills exist to sequence other skills rather than to do the work themselves. They are still independent installs, but they need their partners present; each one names what it requires in a `## Requires` section and stops, naming the missing skill, rather than improvising a substitute.
+
+| Chain skill | Requires | Install together |
+| --- | --- | --- |
+| `grill-with-docs` | `grilling`, `domain-modeling` | `npx skills add Essential-kit/skills --skill grill-with-docs --skill grilling --skill domain-modeling` |
+| `implement` | `tdd`, `code-review` | `npx skills add Essential-kit/skills --skill implement --skill tdd --skill code-review` |
+| `implement-spec` | `tdd`, `code-review` | `npx skills add Essential-kit/skills --skill implement-spec --skill tdd --skill code-review` |
+| `improve-codebase-architecture` | `grilling`, `domain-modeling` | `npx skills add Essential-kit/skills --skill improve-codebase-architecture --skill grilling --skill domain-modeling` |
+
 ## Highlights
 
 - **No per-repo setup step.** Skills read `GLOSSARY.md`, `GLOSSARY-MAP.md`, and ADRs when they exist.
@@ -68,9 +81,11 @@ Add `--agent <name>` to target a specific agent. Without `--global`, the CLI ins
 
 ```text
 skills/<name>/SKILL.md
-skills/code-review/SCALING.md
+skills/<name>/<reference>.md      # e.g. code-review/SCALING.md, tdd/tests.md
 skills.sh.json
 ```
+
+Each skill directory is self-contained: its `SKILL.md` and every reference it points at live inside it, and no skill points into another skill's directory.
 
 ## Credits and license
 

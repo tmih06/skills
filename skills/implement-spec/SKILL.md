@@ -1,8 +1,19 @@
 ---
 name: implement-spec
-description: "Implement the result of /to-spec and /to-tickets in code."
+description: "Implement a spec and its tickets in code."
 disable-model-invocation: true
 ---
+
+# Implement Spec
+
+## Requires
+
+This skill orchestrates two others and does not reimplement them. Install them alongside it:
+
+- `tdd`: the red → green loop each implementer subagent uses to build its ticket.
+- `code-review`: the four-axis review of the integration branch before the PR is marked ready.
+
+If a required skill is unavailable, name it and stop at that step rather than improvising it. Reporting the missing skill is the correct outcome; a hand-rolled substitute silently drops the discipline the chain exists to borrow.
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 

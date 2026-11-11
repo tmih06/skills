@@ -4,7 +4,20 @@ description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
 ---
 
+# Implement
+
 Implement the work described by the user in the spec or tickets.
+
+## Requires
+
+This skill chains two others and does not reimplement them. Install them alongside it:
+
+- `tdd`: the red → green loop, and the rules for tests worth keeping.
+- `code-review`: the four-axis review of the finished change.
+
+If a required skill is unavailable, name it and stop at that step rather than improvising it. Reporting the missing skill is the correct outcome; a hand-rolled substitute silently drops the discipline the chain exists to borrow.
+
+## Steps
 
 If the user passes a ticket reference, fetch it from GitHub Issues with `gh issue view <number> --json number,title,body,labels,comments` (for a URL, use its number) and state its title before starting. If the reference is ambiguous, ask.
 

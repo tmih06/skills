@@ -2,6 +2,12 @@
 
 Universal rules for every change in this repository.
 
+## Skills
+
+Each skill is independently installable: installing one must not require any other skill to work. A skill may reference files inside its own directory, and repo conventions in the target repo (`GLOSSARY.md`, ADRs, `gh`), but never another skill's directory or content. Reference material another skill owns is copied into the skill that needs it, not pointed at.
+
+The only exception is a **chain skill**: a skill whose stated purpose is to sequence other skills. A chain skill declares its requirements in a `## Requires` section naming each skill and why, and stops with an error naming the missing skill instead of improvising a substitute. Current chains: `grill-with-docs` (requires `grilling`, `domain-modeling`), `implement` (requires `tdd`, `code-review`), `implement-spec` (requires `tdd`, `code-review`), `improve-codebase-architecture` (requires `grilling`, `domain-modeling`).
+
 ## Commits
 
 Use Conventional Commits for every commit:

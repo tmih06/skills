@@ -23,7 +23,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When the shape of that interface is itself in question (where the seam belongs, what the interface should expose), settle it before writing tests. A **module** is anything with an interface and an implementation: a function, class, package, or tier-spanning slice. Prefer a **deep** module, where a lot of behaviour sits behind a small interface: callers get **leverage** (more capability per unit of interface they learn), maintainers get **locality** (change and bugs concentrate in one place), and tests cross the same seam as callers. A **shallow** module's interface is nearly as complex as its implementation. A dependency that varies arrives as an **adapter** at the seam: one adapter is a hypothetical seam, two (production plus test) make it a real one. Apply the **deletion test**: if deleting the module makes the complexity vanish, it was a pass-through; if the complexity reappears across its callers, it was earning its keep.
 
 ## Anti-patterns
 
@@ -35,4 +35,4 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Refactoring is not part of the loop.** It belongs to the review stage, after the red → green cycle, not inside it.
