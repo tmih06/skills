@@ -4,9 +4,14 @@ Universal rules for every change in this repository.
 
 ## Skills
 
-Each skill is independently installable: installing one must not require any other skill to work. A skill may reference files inside its own directory, and repo conventions in the target repo (`GLOSSARY.md`, ADRs, `gh`), but never another skill's directory or content. Reference material another skill owns is copied into the skill that needs it, not pointed at.
+**Prefer independent skills.** A skill must work as a single-directory install: nothing it points at may live in another skill's directory, and installing it must pull in no other skill. What a skill needs, it ships: copy the reference material into its own directory rather than pointing at another skill's copy. Target-repo conventions (`GLOSSARY.md`, ADRs, `gh`) are not skill dependencies.
 
-The only exception is a **chain skill**: a skill whose stated purpose is to sequence other skills. A chain skill declares its requirements in a `## Requires` section naming each skill and why, and stops with an error naming the missing skill instead of improvising a substitute. Current chains: `grill-with-docs` (requires `grilling`, `domain-modeling`), `implement` (requires `tdd`, `code-review`), `implement-spec` (requires `tdd`, `code-review`), `improve-codebase-architecture` (requires `grilling`, `domain-modeling`).
+Invoking another skill is the exception, not the default. Reason about which one you are writing:
+
+- **Reference:** the other skill supplies knowledge the document can carry itself (vocabulary, a checklist, a template). Copy it in and stay independent. A pointer to another skill's content is a broken install waiting to happen.
+- **Sequence:** running the other skill's live behaviour is the point (its interview, its loop, its review). Only now is it a **chain skill**: a skill whose stated purpose is to sequence others. Declare every skill it invokes in a `## Requires` section, naming each and why, and stop with an error naming the missing skill instead of improvising a substitute.
+
+Current chain skills: `grill-with-docs` (requires `grilling`, `domain-modeling`), `implement` (requires `tdd`, `code-review`), `implement-spec` (requires `tdd`, `code-review`), `improve-codebase-architecture` (requires `grilling`, `domain-modeling`). Adding a chain is a design decision the diff must justify; prefer the reference route above.
 
 ## Commits
 
