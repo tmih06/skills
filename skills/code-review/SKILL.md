@@ -1,16 +1,22 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along four axes: Standards (documented coding standards), Spec (fidelity to the originating issue/spec), Simplification (less complexity, duplication, or reimplementation), and Optimization (performance and scaling opportunities such as N+1 queries, batching, caching, and overload risks). Runs four reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review changes since a fixed point along four axes (Standards, Spec, Simplification, Optimization), simplify a completed workpackage without changing intended behavior, or optimize performance, latency, throughput, memory usage, and efficiency. Use when the user wants to review a branch, PR, or diff (\"review since X\"), asks to simplify a change (\"/simplify\"), or wants to optimize performance (\"/optimize\")."
 ---
 
-Four-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Four-axis code review, simplification, and performance optimization skill:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
-- **Simplification**: can the change stay correct with less complexity, duplication, or reimplementation of existing code?
-- **Optimization**: does the change introduce avoidable performance and scaling costs under realistic load: N+1 queries, serial I/O, unbounded fan-out, missing batching/caching/indexes, or overload risks?
+- **Simplification**: can the change stay correct with less complexity, duplication, needless abstraction, speculative flexibility, or defensive code?
+- **Optimization**: does the change or target introduce avoidable performance, scaling, or algorithmic costs (N+1 queries, serial I/O, unbounded fan-out, missing batching/caching/indexes, wrong complexity, or overload risks)?
 
-Each axis runs as a **parallel sub-agent** so they don't pollute each other's context, then this skill aggregates their findings.
+## Modes
+
+Choose the mode from the user's request:
+
+1. **Four-axis review (default)**: when reviewing a branch, PR, commit range, or diff (`review since X`), run all four axes as **parallel read-only sub-agents** (see [Process](#process)) and aggregate their findings.
+2. **Simplification pass**: when the user asks to simplify a completed workpackage, branch, PR, or set of files (or invokes `/simplify`), follow [SIMPLIFY.md](./SIMPLIFY.md): establish the workpackage, apply routine behavior-preserving simplifications, ask for approval before significant removals, run the project's checks, and report what changed.
+3. **Optimization pass**: when the user asks to improve performance, latency, throughput, memory usage, or efficiency (or invokes `/optimize`), follow [OPTIMIZE.md](./OPTIMIZE.md) and [SCALING.md](./SCALING.md): define target metrics, attribute bottlenecks, check static/asymptotic issues, macro-optimize before micro-optimizing, verify with before/after measurements, and report each change with its measured effect. If the user explicitly asks for a **review-only** optimization pass, dispatch only the read-only Optimization sub-agent scoped to the target and report under `## Optimization`.
 
 The originating issue or spec usually lives in **GitHub Issues**. Fetch it with the `gh` CLI, which infers the repository from the clone. When findings name domain concepts, use the vocabulary from `GLOSSARY.md` (or the per-context glossaries that `GLOSSARY-MAP.md` points at).
 
@@ -76,23 +82,25 @@ Dispatch all four sub-agents together, in the foreground, and aggregate the repo
 **Simplification sub-agent prompt** should include:
 
 - The diff command and commit list, standards-source files, and spec path or contents when available.
+- The checklist from [SIMPLIFY.md](./SIMPLIFY.md) (section 3, "What to remove or simplify"), pasted or summarized in the prompt.
 - The brief: "Look for changes that can satisfy the same requirements with a smaller, more reused implementation. Apply KISS (choose the least complex design that works), YAGNI (build for current requirements), and DRY (give each piece of shared behavior one owner). Before proposing new code or an extraction, inspect each changed implementation and search the repository outside the diff for existing helpers, components, services, types, and shared modules. Read the candidate code and representative callers so you can check semantics, errors, side effects, and module boundaries.
   - **Reuse:** the change recreates an existing capability. Point to the existing symbol and path, and show the call that would replace the new implementation.
   - **De-duplication:** the change repeats domain logic or creates a second implementation of the same behavior. Favor the current canonical owner. If a new shared abstraction is warranted, name the current callers and the ownership rules it must respect.
-  - **Simplification:** the change includes branches, indirection, wrappers, abstractions, configuration, or extension points that current requirements do not need. Recommend the smallest deletion or refactor that keeps behavior intact.
+  - **Simplification:** the change includes needless abstractions, trivial wrappers/pass-throughs, speculative flexibility/configuration/extension points, speculative defensive programming inside trusted code, fallback behavior for impossible states, excessive state/flags/branching, or loose types where invalid states could be unrepresentable. Recommend the smallest deletion or refactor that keeps behavior intact, and flag any removal that would be significant (public APIs, validation/auth/error handling, multi-consumer abstractions, test-covered behavior).
   Scope the review to opportunities introduced or exposed by the diff; unrelated cleanup belongs elsewhere. Match abstraction size to current needs: similar-looking code is not enough reason to share semantics or couple modules. For every finding, give the changed file and lines, the existing code or callers that support it, the replacement or refactor, and the benefit plus compatibility risk. When no compatible reuse candidate exists, say what you searched for any proposed extraction. Mark opportunities as judgement calls unless a documented rule backs them; leave out style-only preferences and tooling-enforced findings. Return under 400 words, or state that you found none."
 
 **Optimization sub-agent prompt** should include:
 
 - The diff command and commit list, plus the spec/issue when available.
-- The relevant performance and scaling checklist from [SCALING.md](./SCALING.md) (or the subset that matches the changed stack), pasted into the prompt (the sub-agent has no other access to it).
-- The brief: "Review the changed code for concrete performance and scaling opportunities introduced or exposed by the diff. Follow the changed call path outside the diff when needed to prove a finding. Prefer approach-level changes (batch, join, index, cache, queue, pagination) over micro-optimizations. Name the operation, its expected scale, and the bottleneck mechanism before proposing a fix. Look for:
+- The relevant performance and scaling checklist from [SCALING.md](./SCALING.md) and the static-analysis / macro-optimization principles from [OPTIMIZE.md](./OPTIMIZE.md) pasted into the prompt (the sub-agent has no other access to them).
+- The brief: "Review the changed code for concrete performance, scaling, and algorithmic opportunities introduced or exposed by the diff. Follow the changed call path outside the diff when needed to prove a finding. Macro-optimize before micro-optimizing: prefer approach-level changes (batch, join, index, cache, queue, pagination, algorithm/data structure, removing classes of work) over micro-optimizations. Name the operation, its expected scale, and the bottleneck mechanism before proposing a fix. Look for:
+  - **Algorithmic & structural cost:** wrong asymptotic complexity, wrong algorithm or data structure, unnecessary repeated work, work in the wrong layer, or inefficient control flow.
   - **N+1 and chatty I/O:** queries or remote calls inside loops, especially a bulk endpoint that issues one query per item; lazy loading; serial awaits for independent work. Prefer set-based or batch queries, joins, eager loading, or a request-scoped loader; chunk large batches.
   - **Unbounded work:** fan-out or concurrency without a bound; loading whole result sets; deep offset pagination; oversized payloads. Bound concurrency, stream or paginate, and project only needed fields.
   - **Database cost:** missing or misused indexes, full scans, over-fetching, per-row writes in a bulk request, write amplification, long transactions, lock contention, connection churn, hot partitions.
   - **Repeated cost:** expensive reads or computations that are reused and could be cached, materialized, or precomputed; call out invalidation, staleness, and stampede risk.
   - **Overload and tail latency:** missing timeouts, retries without backoff/jitter or a retry budget, missing circuit breakers/bulkheads/load shedding, work that belongs on a queue, and fan-out that amplifies p99.
-  For each finding, cite changed file/lines, state the mechanism and expected impact, propose the smallest fix, and name the trade-off (consistency, complexity, memory, write cost). Mark whether the finding is proven by the code path or needs measurement, and name the measurement (query count, `EXPLAIN ANALYZE`, profile, load test, p99). Omit micro-optimizations and speculative rewrites that lack a plausible scaling mechanism. Return findings under 400 words, or explicitly report none."
+  For each finding, cite changed file/lines, state the mechanism and expected impact, propose the smallest fix, and name the trade-off (consistency, complexity, memory, write cost). Mark whether the finding is proven by the code path or needs measurement, and name the measurement (query count, `EXPLAIN ANALYZE`, profile, load test, p99). Omit micro-optimizations and speculative rewrites that lack a plausible scaling or algorithmic mechanism. Return findings under 400 words, or explicitly report none."
 
 ### 5. Aggregate
 

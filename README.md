@@ -36,7 +36,7 @@ Every skill is independently installable: install one skill and it works, with n
 
 | Skill | What it does |
 | --- | --- |
-| `code-review` | Four-axis review: standards, spec, simplification, and performance/scaling optimization. |
+| `code-review` | Four-axis review (standards, spec, simplification, optimization), plus standalone `/simplify` and `/optimize` passes. |
 | `codebase-design` | Deep-module design vocabulary and interface improvement. |
 | `diagnosing-bugs` | Diagnosis loop for hard bugs and performance regressions. |
 | `domain-modeling` | Build glossaries and ADRs; sharpen the project's domain language. |
@@ -46,10 +46,8 @@ Every skill is independently installable: install one skill and it works, with n
 | `implement` | Implement a piece of work from a spec or ticket set. |
 | `implement-spec` | Implement a spec and tickets, and close the corresponding GitHub issues. |
 | `improve-codebase-architecture` | Scan for deepening opportunities and present them as an HTML report. |
-| `optimize` | Measure first, attribute bottlenecks, then macro-optimize before micro-optimizing. |
 | `pr` | Author or revise a PR with scope checks, a summary, added/removed diff, evidence, and merge danger. |
 | `research` | Research primary sources and capture the findings as a Markdown report. |
-| `simplify` | Simplify a completed workpackage without changing its behavior; asks before significant removals. |
 | `tdd` | Test-driven development with behavior-focused tests. |
 | `to-spec` | Turn the current conversation into a spec published to GitHub Issues. |
 | `to-tickets` | Break a spec into tracer-bullet GitHub tickets and dependencies. |
