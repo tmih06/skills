@@ -1,6 +1,6 @@
 # Simplification Guide
 
-Reference and execution guide for the **Simplification** axis and standalone simplification passes in `code-review`. Simplify a completed workpackage without changing its intended behavior: remove needless abstraction, duplication, indirection, speculative flexibility, and defensive code, then report what changed and what was left for approval.
+Reference and execution guide for the **Simplification** axis and standalone simplification passes in `code-improve`. Simplify a completed workpackage without changing its intended behavior: remove needless abstraction, duplication, indirection, speculative flexibility, and defensive code, then report what changed and what was left for approval.
 
 ## 1. Establish the workpackage
 

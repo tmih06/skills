@@ -11,7 +11,7 @@ disable-model-invocation: true
 This skill orchestrates two others and does not reimplement them. Install them alongside it:
 
 - `tdd`: the red → green loop each implementer subagent uses to build its ticket.
-- `code-review`: the four-axis review of the integration branch before the PR is marked ready.
+- `code-improve`: the four-axis review and improvement pass on the integration branch before the PR is marked ready.
 
 If a required skill is unavailable, name it and stop at that step rather than improvising it. Reporting the missing skill is the correct outcome; a hand-rolled substitute silently drops the discipline the chain exists to borrow.
 
@@ -49,7 +49,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**.
+7. Once all tickets are complete, call the Skill tool with `code-improve` on the integration branch to review, fix, and verify issues across all four axes.
 
 8. If a draft PR exists, mark it ready for review so a **ready PR** exists after all implement steps are finished; otherwise create a ready PR now. In either case, ensure the spec and all tickets are linked to the PR as closing references (`Closes #<spec>` and one `Closes #<ticket>` per ticket) so they close with the PR on merge — do not run `gh issue close` on them. Report the ready PR and the integration branch.
 

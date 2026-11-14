@@ -6,7 +6,7 @@
       "title": "Review & quality",
       "description": "Review, test, and improve existing code.",
       "skills": [
-        "code-review",
+        "code-improve",
         "diagnosing-bugs",
         "tdd",
         "improve-codebase-architecture"

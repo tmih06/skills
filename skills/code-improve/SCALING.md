@@ -1,6 +1,6 @@
 # Scaling and Performance Review Guide
 
-Reference for the **Optimization** axis of `code-review`. This is a checklist of mechanisms, not a mandate to apply every pattern. Every finding must name a plausible bottleneck, the expected impact, the smallest fix, and the trade-off. Measure first; an optimization without a measurement is a hypothesis.
+Reference for the **Optimization** axis of `code-improve`. This is a checklist of mechanisms, not a mandate to apply every pattern. Every finding must name a plausible bottleneck, the expected impact, the smallest fix, and the trade-off. Measure first; an optimization without a measurement is a hypothesis.
 
 ## Measure first
 

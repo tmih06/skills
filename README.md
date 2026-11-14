@@ -13,7 +13,7 @@ npx skills add Essential-kit/skills
 Install selected skills:
 
 ```bash
-npx skills add Essential-kit/skills --skill code-review --skill tdd
+npx skills add Essential-kit/skills --skill code-improve --skill tdd
 ```
 
 List the pack without installing:
@@ -36,7 +36,7 @@ Every skill is independently installable: install one skill and it works, with n
 
 | Skill | What it does |
 | --- | --- |
-| `code-review` | Four-axis review (standards, spec, simplification, optimization), plus standalone `/simplify` and `/optimize` passes. |
+| `code-improve` | Four-axis review and improvement (standards, spec, simplification, optimization), plus standalone `/simplify` and `/optimize` passes. |
 | `codebase-design` | Deep-module design vocabulary and interface improvement. |
 | `diagnosing-bugs` | Diagnosis loop for hard bugs and performance regressions. |
 | `domain-modeling` | Build glossaries and ADRs; sharpen the project's domain language. |
@@ -60,26 +60,26 @@ Four skills exist to sequence other skills rather than to do the work themselves
 | Chain skill | Requires | Install together |
 | --- | --- | --- |
 | `grill-with-docs` | `grilling`, `domain-modeling` | `npx skills add Essential-kit/skills --skill grill-with-docs --skill grilling --skill domain-modeling` |
-| `implement` | `tdd`, `code-review` | `npx skills add Essential-kit/skills --skill implement --skill tdd --skill code-review` |
-| `implement-spec` | `tdd`, `code-review` | `npx skills add Essential-kit/skills --skill implement-spec --skill tdd --skill code-review` |
+| `implement` | `tdd`, `code-improve` | `npx skills add Essential-kit/skills --skill implement --skill tdd --skill code-improve` |
+| `implement-spec` | `tdd`, `code-improve` | `npx skills add Essential-kit/skills --skill implement-spec --skill tdd --skill code-improve` |
 | `improve-codebase-architecture` | `grilling`, `domain-modeling` | `npx skills add Essential-kit/skills --skill improve-codebase-architecture --skill grilling --skill domain-modeling` |
 
 ## Highlights
 
 - **No per-repo setup step.** Skills read `GLOSSARY.md`, `GLOSSARY-MAP.md`, and ADRs when they exist.
 - **GitHub-native delivery.** `to-spec`, `to-tickets`, `implement`, and `implement-spec` use GitHub Issues and the canonical `ready-for-agent` label through the `gh` CLI.
-- **Research-backed review.** `code-review` runs Standards, Spec, Simplification, and Optimization reviewers in parallel; `skills/code-review/SCALING.md` is the optimization reference.
+- **Research-backed review & improvement.** `code-improve` runs Standards, Spec, Simplification, and Optimization reviewers in parallel, then applies fixes and improvements; `skills/code-improve/SCALING.md`, `SIMPLIFY.md`, and `OPTIMIZE.md` are its references.
 
 ## Requirements
 
 - Node.js 22.20 or later for the `skills` CLI.
-- An authenticated `gh` CLI for the GitHub Issues workflows (`to-spec`, `to-tickets`, `implement`, `implement-spec`, and `code-review` when it fetches an issue) and for `pr` submission.
+- An authenticated `gh` CLI for the GitHub Issues workflows (`to-spec`, `to-tickets`, `implement`, `implement-spec`, and `code-improve` when it fetches an issue) and for `pr` submission.
 
 ## Repository layout
 
 ```text
 skills/<name>/SKILL.md
-skills/<name>/<reference>.md      # e.g. code-review/SCALING.md, tdd/tests.md
+skills/<name>/<reference>.md      # e.g. code-improve/SCALING.md, tdd/tests.md
 skills.sh.json
 ```
 
@@ -87,6 +87,6 @@ Each skill directory is self-contained: its `SKILL.md` and every reference it po
 
 ## Credits and license
 
-This pack is derived from [Matt Pocock's skills](https://github.com/mattpocock/skills), used under the MIT License. The `code-review` Simplification axis was inspired by [Meltiply's code-review skill](https://github.com/MeltiplyOrg/meltiply/blob/master/.agents/skills/code-review/SKILL.md), with original wording. Its Optimization axis and `SCALING.md` are original research with cited sources. The `pr` skill credits Dex Horthy's `show-me` and adapts Meltiply's `pr` workflow; see `skills/pr/CREDITS.md`.
+This pack is derived from [Matt Pocock's skills](https://github.com/mattpocock/skills), used under the MIT License. The `code-improve` Simplification axis was inspired by [Meltiply's code-review skill](https://github.com/MeltiplyOrg/meltiply/blob/master/.agents/skills/code-review/SKILL.md), with original wording. Its Optimization axis and `SCALING.md` are original research with cited sources. The `pr` skill credits Dex Horthy's `show-me` and adapts Meltiply's `pr` workflow; see `skills/pr/CREDITS.md`.
 
 See [LICENSE](LICENSE).

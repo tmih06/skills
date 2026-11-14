@@ -13,7 +13,7 @@ Implement the work described by the user in the spec or tickets.
 This skill chains two others and does not reimplement them. Install them alongside it:
 
 - `tdd`: the red → green loop, and the rules for tests worth keeping.
-- `code-review`: the four-axis review of the finished change.
+- `code-improve`: the four-axis review and improvement pass on the finished change.
 
 If a required skill is unavailable, name it and stop at that step rather than improvising it. Reporting the missing skill is the correct outcome; a hand-rolled substitute silently drops the discipline the chain exists to borrow.
 
@@ -27,6 +27,6 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "code-review" to review the work.
+Once done, call the Skill tool with "code-improve" to review and improve the work.
 
 Commit your work to the current branch.

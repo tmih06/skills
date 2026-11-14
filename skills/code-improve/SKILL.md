@@ -1,11 +1,11 @@
 ---
-name: code-review
-description: "Review changes since a fixed point along four axes (Standards, Spec, Simplification, Optimization), simplify a completed workpackage without changing intended behavior, or optimize performance, latency, throughput, memory usage, and efficiency. Use when the user wants to review a branch, PR, or diff (\"review since X\"), asks to simplify a change (\"/simplify\"), or wants to optimize performance (\"/optimize\")."
+name: code-improve
+description: "Review, fix, simplify, and optimize code across four axes (Standards, Spec, Simplification, Optimization). Diagnoses issues in parallel sub-agents and applies fixes and improvements directly in the working tree, verifying with project checks. Use when the user wants to review and improve a branch, PR, or diff (\"code-improve\", \"review since X\"), simplify a change (\"/simplify\"), or optimize performance (\"/optimize\")."
 ---
 
-Four-axis code review, simplification, and performance optimization skill:
+Four-axis code review and improvement skill—diagnose issues across all four axes, then fix and improve the code directly:
 
-- **Standards**: does the code conform to this repo's documented coding standards?
+- **Standards**: does the code conform to this repo's documented coding standards and avoid code smells?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 - **Simplification**: can the change stay correct with less complexity, duplication, needless abstraction, speculative flexibility, or defensive code?
 - **Optimization**: does the change or target introduce avoidable performance, scaling, or algorithmic costs (N+1 queries, serial I/O, unbounded fan-out, missing batching/caching/indexes, wrong complexity, or overload risks)?
@@ -14,21 +14,21 @@ Four-axis code review, simplification, and performance optimization skill:
 
 Choose the mode from the user's request:
 
-1. **Four-axis review (default)**: when reviewing a branch, PR, commit range, or diff (`review since X`), run all four axes as **parallel read-only sub-agents** (see [Process](#process)) and aggregate their findings.
+1. **Four-axis improve (default)**: review the target diff across all four axes in **parallel read-only sub-agents** (see [Process](#process)), then **apply the fixes and improvements** directly in the working tree, verify with the project's checks, and report what changed. If the user explicitly asks for a **review-only / report-only** pass ("don't edit", "report only"), stop after aggregating the sub-agent findings without editing.
 2. **Simplification pass**: when the user asks to simplify a completed workpackage, branch, PR, or set of files (or invokes `/simplify`), follow [SIMPLIFY.md](./SIMPLIFY.md): establish the workpackage, apply routine behavior-preserving simplifications, ask for approval before significant removals, run the project's checks, and report what changed.
 3. **Optimization pass**: when the user asks to improve performance, latency, throughput, memory usage, or efficiency (or invokes `/optimize`), follow [OPTIMIZE.md](./OPTIMIZE.md) and [SCALING.md](./SCALING.md): define target metrics, attribute bottlenecks, check static/asymptotic issues, macro-optimize before micro-optimizing, verify with before/after measurements, and report each change with its measured effect. If the user explicitly asks for a **review-only** optimization pass, dispatch only the read-only Optimization sub-agent scoped to the target and report under `## Optimization`.
 
-The originating issue or spec usually lives in **GitHub Issues**. Fetch it with the `gh` CLI, which infers the repository from the clone. When findings name domain concepts, use the vocabulary from `GLOSSARY.md` (or the per-context glossaries that `GLOSSARY-MAP.md` points at).
+The originating issue or spec usually lives in **GitHub Issues**. Fetch it with the `gh` CLI, which infers the repository from the clone. When findings or edits name domain concepts, use the vocabulary from `GLOSSARY.md` (or the per-context glossaries that `GLOSSARY-MAP.md` points at).
 
 ## Process
 
 ### 1. Pin the fixed point
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+Identify the code under review before spawning sub-agents:
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
-
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside parallel sub-agents.
+- If the user named a fixed point (commit SHA, branch name, tag, `main`, `HEAD~5`, etc.), use `git diff <fixed-point>...HEAD` and `git log <fixed-point>..HEAD --oneline`.
+- Otherwise, fall back to the default branch's merge-base (`git merge-base origin/HEAD HEAD`, or `origin/main` / `origin/master`), or uncommitted work (`git diff`) when there are no branch commits, or the specific files/module the user named.
+- If none of these resolve to a non-empty change, ask the user what to review and improve. Confirm any git ref resolves (`git rev-parse <fixed-point>`) before spawning sub-agents.
 
 ### 2. Identify the spec source
 
@@ -102,11 +102,22 @@ Dispatch all four sub-agents together, in the foreground, and aggregate the repo
   - **Overload and tail latency:** missing timeouts, retries without backoff/jitter or a retry budget, missing circuit breakers/bulkheads/load shedding, work that belongs on a queue, and fan-out that amplifies p99.
   For each finding, cite changed file/lines, state the mechanism and expected impact, propose the smallest fix, and name the trade-off (consistency, complexity, memory, write cost). Mark whether the finding is proven by the code path or needs measurement, and name the measurement (query count, `EXPLAIN ANALYZE`, profile, load test, p99). Omit micro-optimizations and speculative rewrites that lack a plausible scaling or algorithmic mechanism. Return findings under 400 words, or explicitly report none."
 
-### 5. Aggregate
+### 5. Apply fixes and improvements
 
-Present the reports under `## Standards`, `## Spec`, `## Simplification`, and `## Optimization` headings, verbatim or lightly cleaned. Keep the axes separate: standards compliance, requirements coverage, simplification, and performance/scaling are distinct judgements. When reviewers identify the same issue, keep its detail under the most relevant axis and cross-reference it from the other; count it once.
+Unless the user explicitly asked for a **review-only / report-only** pass, fix the valid issues raised by the four sub-agents directly in the working tree:
 
-End with a one-line summary: finding counts per axis, noting any skipped axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+- **Deduplicate and prioritize:** When reviewers flag the same issue, resolve it once under the most relevant axis. Read the affected files in full before editing.
+- **Standards & Spec:** Fix documented-standard violations, clear code smells, missing/partial spec requirements, and incorrect implementations. Flag any scope creep that looks intentional before removing it.
+- **Simplification:** Apply routine, behavior-preserving simplifications (inlining single-use trivial wrappers, removing newly added duplication, tightening types, removing unreachable branches). Follow the **Approval gate** in [SIMPLIFY.md](./SIMPLIFY.md) before any significant removal (public APIs, validation/auth/error handling, multi-consumer abstractions, test-covered behavior, or uncertain invariants).
+- **Optimization:** Apply proven macro-optimizations (fixing N+1s, batching, indexing, algorithmic improvements, bounding work) following [OPTIMIZE.md](./OPTIMIZE.md) and [SCALING.md](./SCALING.md). Do not claim an optimization without before/after evidence; mark unmeasured hypotheses as pending measurement.
+
+### 6. Verify and report
+
+After applying edits, run the project's own checks (type check, lint, and tests covering the affected code). If any approval is pending, leave the working tree in a consistent, passing state.
+
+Present the results under `## Standards`, `## Spec`, `## Simplification`, and `## Optimization` headings. For each axis, list the findings, what was fixed/improved, and anything left untouched or pending user approval. Keep the axes separate; cross-reference shared issues rather than counting them twice.
+
+End with a concise summary: finding and fix counts per axis (noting any skipped axis), any pending approvals, and the validation commands run with their results.
 
 ## Why four axes
 

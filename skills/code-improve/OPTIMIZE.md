@@ -1,6 +1,6 @@
 # Optimization Guide
 
-Reference and execution guide for the **Optimization** axis and standalone optimization passes in `code-review`. Use when improving performance, latency, throughput, memory usage, or general efficiency. For concrete scaling, data-access, caching, and overload mechanisms, pair this with [SCALING.md](./SCALING.md).
+Reference and execution guide for the **Optimization** axis and standalone optimization passes in `code-improve`. Use when improving performance, latency, throughput, memory usage, or general efficiency. For concrete scaling, data-access, caching, and overload mechanisms, pair this with [SCALING.md](./SCALING.md).
 
 ## Core principle
 
