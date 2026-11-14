@@ -32,11 +32,11 @@ Add `--agent <name>` to target a specific agent. Without `--global`, the CLI ins
 
 ## Skills
 
-Every skill is independently installable: install one skill and it works, with no other skill in this pack required unless the skill is one of the four **chain skills** below, whose whole job is to sequence others. A skill carries its own reference material in its own directory, so vocabulary, checklists, and templates arrive with the skill that uses them.
+Every skill is independently installable: install one skill and it works, with no other skill in this pack required unless the skill is one of the **chain skills** below, whose whole job is to sequence others. A skill carries its own reference material in its own directory, so vocabulary, checklists, and templates arrive with the skill that uses them.
 
 | Skill | What it does |
 | --- | --- |
-| `code-improve` | Four-axis review and improvement (standards, spec, simplification, optimization), plus standalone `/simplify` and `/optimize` passes. |
+| `code-improve` | Four-axis review and improvement (standards, spec, simplification, optimization), invoking `simplify` and `optimize`. |
 | `codebase-design` | Deep-module design vocabulary and interface improvement. |
 | `diagnosing-bugs` | Diagnosis loop for hard bugs and performance regressions. |
 | `domain-modeling` | Build glossaries and ADRs; sharpen the project's domain language. |
@@ -46,8 +46,10 @@ Every skill is independently installable: install one skill and it works, with n
 | `implement` | Implement a piece of work from a spec or ticket set. |
 | `implement-spec` | Implement a spec and tickets, and close the corresponding GitHub issues. |
 | `improve-codebase-architecture` | Scan for deepening opportunities and present them as an HTML report. |
+| `optimize` | Measure first, attribute bottlenecks, then macro-optimize before micro-optimizing. |
 | `pr` | Author or revise a PR with scope checks, a summary, added/removed diff, evidence, and merge danger. |
 | `research` | Research primary sources and capture the findings as a Markdown report. |
+| `simplify` | Simplify a completed workpackage without changing its behavior; asks before significant removals. |
 | `tdd` | Test-driven development with behavior-focused tests. |
 | `to-spec` | Turn the current conversation into a spec published to GitHub Issues. |
 | `to-tickets` | Break a spec into tracer-bullet GitHub tickets and dependencies. |
@@ -55,10 +57,11 @@ Every skill is independently installable: install one skill and it works, with n
 
 ### Chain skills
 
-Four skills exist to sequence other skills rather than to do the work themselves. They are still independent installs, but they need their partners present; each one names what it requires in a `## Requires` section and stops, naming the missing skill, rather than improvising a substitute.
+Chain skills exist to sequence other skills rather than to do all the work themselves. They are still independent installs, but they need their partners present; each one names what it requires in a `## Requires` section and stops, naming the missing skill, rather than improvising a substitute.
 
 | Chain skill | Requires | Install together |
 | --- | --- | --- |
+| `code-improve` | `simplify`, `optimize` | `npx skills add Essential-kit/skills --skill code-improve --skill simplify --skill optimize` |
 | `grill-with-docs` | `grilling`, `domain-modeling` | `npx skills add Essential-kit/skills --skill grill-with-docs --skill grilling --skill domain-modeling` |
 | `implement` | `tdd`, `code-improve` | `npx skills add Essential-kit/skills --skill implement --skill tdd --skill code-improve` |
 | `implement-spec` | `tdd`, `code-improve` | `npx skills add Essential-kit/skills --skill implement-spec --skill tdd --skill code-improve` |
@@ -68,7 +71,7 @@ Four skills exist to sequence other skills rather than to do the work themselves
 
 - **No per-repo setup step.** Skills read `GLOSSARY.md`, `GLOSSARY-MAP.md`, and ADRs when they exist.
 - **GitHub-native delivery.** `to-spec`, `to-tickets`, `implement`, and `implement-spec` use GitHub Issues and the canonical `ready-for-agent` label through the `gh` CLI.
-- **Research-backed review & improvement.** `code-improve` runs Standards, Spec, Simplification, and Optimization reviewers in parallel, then applies fixes and improvements; `skills/code-improve/SCALING.md`, `SIMPLIFY.md`, and `OPTIMIZE.md` are its references.
+- **Research-backed review & improvement.** `code-improve` runs Standards, Spec, Simplification, and Optimization reviewers in parallel, fixes Standards/Spec issues directly, and invokes `simplify` and `optimize`; `skills/code-improve/SCALING.md` is its scaling reference.
 
 ## Requirements
 

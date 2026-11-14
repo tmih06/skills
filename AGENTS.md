@@ -11,7 +11,7 @@ Invoking another skill is the exception, not the default. Reason about which one
 - **Reference:** the other skill supplies knowledge the document can carry itself (vocabulary, a checklist, a template). Copy it in and stay independent. A pointer to another skill's content is a broken install waiting to happen.
 - **Sequence:** running the other skill's live behaviour is the point (its interview, its loop, its review). Only now is it a **chain skill**: a skill whose stated purpose is to sequence others. Declare every skill it invokes in a `## Requires` section, naming each and why, and stop with an error naming the missing skill instead of improvising a substitute.
 
-Current chain skills: `grill-with-docs` (requires `grilling`, `domain-modeling`), `implement` (requires `tdd`, `code-improve`), `implement-spec` (requires `tdd`, `code-improve`), `improve-codebase-architecture` (requires `grilling`, `domain-modeling`). Adding a chain is a design decision the diff must justify; prefer the reference route above.
+Current chain skills: `code-improve` (requires `simplify`, `optimize`), `grill-with-docs` (requires `grilling`, `domain-modeling`), `implement` (requires `tdd`, `code-improve`), `implement-spec` (requires `tdd`, `code-improve`), `improve-codebase-architecture` (requires `grilling`, `domain-modeling`). Adding a chain is a design decision the diff must justify; prefer the reference route above.
 
 ## Commits
 
