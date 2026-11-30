@@ -4,43 +4,26 @@
   "groupings": [
     {
       "title": "Review & quality",
-      "description": "Review, test, and improve existing code.",
+      "description": "Simplify and optimize existing code.",
       "skills": [
-        "code-improve",
         "simplify",
-        "optimize",
-        "diagnosing-bugs",
-        "tdd",
-        "improve-codebase-architecture"
+        "optimize"
       ]
     },
     {
       "title": "Planning & delivery",
-      "description": "Turn ideas into specs, tickets, implementations, and pull requests.",
+      "description": "Break down work into tickets, author pull requests, and hand off sessions.",
       "skills": [
-        "to-spec",
         "to-tickets",
-        "implement",
-        "implement-spec",
         "pr",
         "handoff"
       ]
     },
     {
-      "title": "Architecture & domain",
-      "description": "Design modules, capture domain language, and sharpen decisions.",
+      "title": "Research & writing",
+      "description": "Research primary sources and write documents for agent consumption.",
       "skills": [
-        "codebase-design",
-        "domain-modeling",
-        "grill-with-docs",
-        "grilling",
-        "research"
-      ]
-    },
-    {
-      "title": "Writing",
-      "description": "Write documents and skills for agent consumption.",
-      "skills": [
+        "research",
         "writing-for-agents"
       ]
     }
