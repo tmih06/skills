@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Author, create, or revise a pull request using Markdown and the native gh CLI."
+description: "Author, create, revise, and babysit a pull request using Markdown and the native gh CLI until all CI checks are green."
 metadata:
   credits:
     skill: show-me
@@ -32,7 +32,19 @@ metadata:
 
    Match the repository's title convention, often `<type>(<scope>): <change>`. For an existing PR, use `gh pr edit <number> --body-file /tmp/pr.md`; add `--title` when the title needs updating. Never create a duplicate, push directly to `master`/`main`, or merge the PR yourself.
 
-Done: the body matches the final shipping diff and observed evidence, every template placeholder is resolved, any required attribution records the observed tool and model or marks those identities unavailable, and unrelated edits remain untouched. Do not open a second PR for the same branch.
+5. **Babysit CI until green:** Whenever a PR is created, updated, or targeted for monitoring, watch its checks until all CI passes (do not stop while checks are pending or failing):
+
+   ```bash
+   gh pr checks <number> --watch --fail-fast
+   ```
+
+   - If checks have not registered immediately after a push, wait briefly and re-check `gh pr checks <number>` (and `gh run list --branch <branch> --limit 5`) before concluding no CI is configured.
+   - If a check fails, inspect `gh pr checks <number> --json name,bucket,state,link,description` and, for GitHub Actions runs, read logs with `gh run view <run-id> --log-failed`:
+     - **Code, test, lint, type, or build failure:** Fix it locally, re-run affected local checks (Step 2), commit and push to the PR branch, update the PR body/evidence via `gh pr edit` if needed, and resume `gh pr checks <number> --watch --fail-fast`.
+     - **Transient infrastructure flake** (runner glitch, network timeout): Re-run failed jobs with `gh run rerun <run-id> --failed` and resume watching.
+     - **External or unresolvable blocker** (missing secrets/permissions, external check without log access, persistent upstream outage, or repeated failures without progress): Stop and report the failing check name, run link, and log excerpt as a blocker. Never weaken tests or skip checks to turn CI green.
+
+Done: the body matches the final shipping diff and observed evidence, every template placeholder is resolved, any required attribution records the observed tool and model or marks those identities unavailable, unrelated edits remain untouched, and—when a PR is created, updated, or babysat—all CI checks are green (or any unresolvable blocker is reported with its run link and failure details). Do not open a second PR for the same branch.
 
 ## Body template
 

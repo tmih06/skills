@@ -38,7 +38,7 @@ Every skill is independently installable: install one skill and it works, with n
 | --- | --- |
 | `handoff` | Compact a conversation into a handoff document for another agent. |
 | `optimize` | Measure first, attribute bottlenecks, and macro-optimize performance and scaling issues before micro-optimizing. |
-| `pr` | Author or revise a PR with scope checks, a summary, added/removed diff, evidence, and merge danger. |
+| `pr` | Author, revise, and babysit a PR until all CI checks pass, with scope checks, summary visuals, evidence, and merge danger. |
 | `research` | Research primary sources and capture the findings as a Markdown report. |
 | `simplify` | Simplify a completed workpackage without changing its behavior; asks before significant removals. |
 | `to-tickets` | Break a spec into tracer-bullet GitHub tickets and dependencies. |
