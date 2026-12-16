@@ -22,6 +22,8 @@ metadata:
 
 2. **Evidence:** Follow the repository's completion gate when it defines one (the documented definition of done and required checks). Otherwise, run the checks the change can affect and record the exact command and observed result for each. Reuse passing checks for unchanged code, but re-run anything the final diff could invalidate. Report failures, skipped checks, and unavailable environments as blockers, never as passes. Add manual QA with expected outcomes only when useful.
 
+2a. **Surface-matched proof:** Evidence must exercise the interface the user touches. Drive a TUI change through the live TUI in a PTY or terminal recording, a web UI change through the browser, and a CLI-only change through the real CLI interaction. Harness logs, smoke output, and exit-status text belong in the evidence table; they do not stand in for an interactive surface.
+
 3. **Body:** Follow the repository's PR template when one exists, keeping its required sections and adding any of the sections below that it lacks; otherwise use the template below as written. Explain the change, verification, and relevant risks and rollback. Use the user's domain language from `GLOSSARY.md` (or the per-context glossary that `GLOSSARY-MAP.md` points at). When the repository asks for agent attribution, record the actual tool and exact model identifier from the active session, one pair per contributor, and mark unavailable identities explicitly rather than guessing or using a generic AI-assistance footer.
 
 4. **Submit only when asked:** Require passing checks and an authorized pushed branch. Write the finished body to a file outside the repository, such as `/tmp/pr.md`. Check `gh pr list --head <branch>` first. For a new PR:
@@ -207,9 +209,9 @@ Use a fenced `diff` block to describe the shipping change in plain language. Pai
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Concrete evidence that the change works. Show a surface-matched before and after (step 2a).
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+Screenshots and live UI recordings are S-tier when the environment is set up for them and the change is visual or interactive.
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
